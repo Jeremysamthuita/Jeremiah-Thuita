@@ -24,6 +24,16 @@ function setupPortfolioStorage() {
 }
 
 function doGet(e) {
+  if (e && e.parameter && e.parameter.action === 'github') {
+    try {
+      const username = String(e.parameter.username || '');
+      return readResponse_(e, getGitHubLiveData_(username));
+    } catch (error) {
+      console.error(error);
+      return readResponse_(e, { ok: false, error: error.message || 'Unable to load GitHub data.' });
+    }
+  }
+
   try {
     const properties = PropertiesService.getScriptProperties();
     const fileId = properties.getProperty(PORTFOLIO_FILE_PROPERTY);
@@ -36,6 +46,93 @@ function doGet(e) {
     console.error(error);
     return readResponse_(e, { ok: false, error: 'Unable to load shared portfolio data.' });
   }
+}
+
+function getGitHubLiveData_(username) {
+  const cleanUsername = String(username || '').trim().replace(/^@/, '');
+  if (!/^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$/.test(cleanUsername)) {
+    throw new Error('Enter a valid GitHub username.');
+  }
+
+  const cache = CacheService.getScriptCache();
+  const cacheKey = 'github_live_v1_' + cleanUsername.toLowerCase();
+  const cached = cache.get(cacheKey);
+  if (cached) return JSON.parse(cached);
+
+  const lock = LockService.getScriptLock();
+  lock.waitLock(15000);
+  try {
+    const cachedAfterLock = cache.get(cacheKey);
+    if (cachedAfterLock) return JSON.parse(cachedAfterLock);
+
+    const options = {
+      headers: {
+        Accept: 'application/vnd.github+json',
+        'User-Agent': 'JeremiahPortfolio',
+        'X-GitHub-Api-Version': '2022-11-28'
+      },
+      muteHttpExceptions: true
+    };
+    const encodedUsername = encodeURIComponent(cleanUsername);
+    const userResponse = UrlFetchApp.fetch('https://api.github.com/users/' + encodedUsername, options);
+    const reposResponse = UrlFetchApp.fetch('https://api.github.com/users/' + encodedUsername + '/repos?sort=updated&per_page=100', options);
+    const userStatus = userResponse.getResponseCode();
+    const reposStatus = reposResponse.getResponseCode();
+
+    if (userStatus !== 200) throw githubApiError_('Profile', userResponse);
+    if (reposStatus !== 200) throw githubApiError_('Repository', reposResponse);
+
+    const user = JSON.parse(userResponse.getContentText());
+    const repos = JSON.parse(reposResponse.getContentText());
+    if (!Array.isArray(repos)) throw new Error('GitHub returned an invalid repository list.');
+
+    const result = {
+      ok: true,
+      user: {
+        login: user.login,
+        public_repos: user.public_repos,
+        followers: user.followers,
+        following: user.following
+      },
+      repos: repos.map(function (repo) {
+        return {
+          name: repo.name,
+          full_name: repo.full_name,
+          description: String(repo.description || '').slice(0, 120),
+          language: repo.language,
+          html_url: repo.html_url,
+          homepage: repo.homepage,
+          has_pages: repo.has_pages,
+          owner: { login: repo.owner && repo.owner.login },
+          stargazers_count: repo.stargazers_count,
+          forks_count: repo.forks_count,
+          updated_at: repo.updated_at,
+          pushed_at: repo.pushed_at
+        };
+      })
+    };
+    const serializedResult = JSON.stringify(result);
+    if (serializedResult.length <= 95000) {
+      try {
+        cache.put(cacheKey, serializedResult, 600);
+      } catch (cacheError) {
+        console.warn('GitHub data was fetched but could not be cached: ' + cacheError.message);
+      }
+    } else {
+      console.warn('GitHub data exceeded the cache item limit and was not cached.');
+    }
+    return result;
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function githubApiError_(resource, response) {
+  const status = response.getResponseCode();
+  const headers = response.getAllHeaders();
+  const remaining = headers['X-RateLimit-Remaining'] || headers['x-ratelimit-remaining'];
+  const rateLimitNote = status === 403 && String(remaining) === '0' ? ' (GitHub public API rate limit is exhausted)' : '';
+  return new Error(resource + ' request returned HTTP ' + status + rateLimitNote + '.');
 }
 
 function doPost(e) {

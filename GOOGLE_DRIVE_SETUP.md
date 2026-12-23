@@ -14,6 +14,8 @@ The portfolio is a static site. Browser `localStorage` only affects the current 
 
 The endpoint allows public reads because the portfolio itself is public. Writes require the random owner token; the token is not part of the published site.
 
+When updating `drive-storage.gs`, authorize external requests if prompted, then update the existing Apps Script deployment **before publishing the matching `index.html`**: open **Deploy → Manage deployments**, edit the web app deployment, select **New version**, then deploy. The `/exec` URL stays the same. The current script includes a shared 10-minute GitHub API cache so visitors do not each consume the GitHub rate limit; the portfolio temporarily falls back to GitHub's direct API until this version is deployed.
+
 ## Publish and edit
 
 1. Open the deployed portfolio and sign in to the Owner Portal.
