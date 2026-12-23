@@ -1051,7 +1051,7 @@
               <i data-lucide="arrow-up-right" class="w-4 h-4 text-soft group-hover:text-accent shrink-0"></i>
             </a>
 
-            <a id="contact-linkedin-card" href="https://linkedin.com/in/eng-jeremiah-thuita-1318b2254" target="_blank" rel="noopener noreferrer" class="surface-card rounded-xl p-3.5 flex items-center justify-between group">
+            <a id="contact-linkedin-card" href="https://www.linkedin.com/in/jeremiah-t-1318b2254" target="_blank" rel="noopener noreferrer" class="surface-card rounded-xl p-3.5 flex items-center justify-between group">
               <div class="flex items-center gap-3 min-w-0">
                 <div class="w-9 h-9 rounded-lg bg-accent-soft flex items-center justify-center shrink-0">
                   <i data-lucide="linkedin" class="w-4 h-4"></i>
@@ -1130,7 +1130,7 @@
         <span><span id="secret-copy-trigger" class="cursor-default select-none">&copy;</span> <span id="footer-year">2026</span> Jeremiah Thuita Ndumbi · J-Techtronic Solutions Company Ltd.</span>
       </div>
       <div class="flex flex-wrap items-center gap-4">
-        <a href="https://linkedin.com/in/eng-jeremiah-thuita-1318b2254" target="_blank" rel="noopener noreferrer" class="hover:text-accent transition">LinkedIn</a>
+        <a href="https://www.linkedin.com/in/jeremiah-t-1318b2254" target="_blank" rel="noopener noreferrer" class="hover:text-accent transition">LinkedIn</a>
         <a href="https://github.com/Jeremysamthuita" target="_blank" rel="noopener noreferrer" class="hover:text-accent transition">GitHub</a>
         <a href="https://jeremysam-portifolio.lovable.app/" target="_blank" rel="noopener noreferrer" class="hover:text-accent transition">Lovable</a>
         <a href="https://sites.google.com/view/jeremiah-thuita" target="_blank" rel="noopener noreferrer" class="hover:text-accent transition">Google Sites</a>
@@ -1429,14 +1429,19 @@
                   <option value="mapping">UI/UX &amp; Mapping</option>
                   <option value="utility">Safety &amp; Utility</option>
                 </select>
+                <input id="npj-label" type="text" placeholder="Category label (optional)" class="h-9 px-3 rounded bg-card border border-theme text-xs text-main outline-none focus:border-[var(--accent)]" />
                 <input id="npj-tagline" type="text" required placeholder="Short one-line tagline" class="sm:col-span-2 h-9 px-3 rounded bg-card border border-theme text-xs text-main outline-none focus:border-[var(--accent)]" />
                 <input id="npj-live" type="url" placeholder="Live URL (https://...)" class="h-9 px-3 rounded bg-card border border-theme text-xs text-main outline-none focus:border-[var(--accent)]" />
                 <input id="npj-repo" type="url" placeholder="GitHub Repo URL (https://...)" class="h-9 px-3 rounded bg-card border border-theme text-xs text-main outline-none focus:border-[var(--accent)]" />
+                <input id="npj-live-label" type="text" placeholder="Live button label (optional)" class="h-9 px-3 rounded bg-card border border-theme text-xs text-main outline-none focus:border-[var(--accent)]" />
                 <input id="npj-stack" type="text" placeholder="Tech stack (comma-separated)" class="h-9 px-3 rounded bg-card border border-theme text-xs text-main outline-none focus:border-[var(--accent)]" />
                 <input id="npj-thumb" type="url" placeholder="Preview Thumbnail Image URL" class="h-9 px-3 rounded bg-card border border-theme text-xs text-main outline-none focus:border-[var(--accent)]" />
                 <textarea id="npj-summary" rows="2" placeholder="Case study summary" class="sm:col-span-2 p-2.5 rounded bg-card border border-theme text-xs text-main outline-none focus:border-[var(--accent)]"></textarea>
+                <textarea id="npj-architecture" rows="2" placeholder="Architecture / implementation details" class="sm:col-span-2 p-2.5 rounded bg-card border border-theme text-xs text-main outline-none focus:border-[var(--accent)]"></textarea>
+                <textarea id="npj-highlights" rows="3" placeholder="Project highlights (one per line)" class="sm:col-span-2 p-2.5 rounded bg-card border border-theme text-xs text-main outline-none focus:border-[var(--accent)]"></textarea>
               </div>
-              <div class="flex justify-end">
+              <div class="flex justify-end gap-2">
+                <button type="button" id="npj-cancel-edit" class="hidden btn-outline h-9 px-4 rounded text-xs font-semibold">Cancel edit</button>
                 <button type="submit" class="btn-primary h-9 px-4 rounded text-xs font-semibold inline-flex items-center gap-1.5">
                   <i data-lucide="plus" class="w-3.5 h-3.5"></i> Add Project
                 </button>
@@ -1455,7 +1460,8 @@
                 <input id="ne-date" type="text" required placeholder="Dates" class="h-9 px-3 rounded bg-card border border-theme text-xs text-main outline-none focus:border-[var(--accent)]" />
                 <textarea id="ne-desc" rows="2" required placeholder="Impact & responsibilities" class="sm:col-span-3 p-2.5 rounded bg-card border border-theme text-xs text-main outline-none focus:border-[var(--accent)]"></textarea>
               </div>
-              <div class="flex justify-end">
+              <div class="flex justify-end gap-2">
+                <button type="button" id="ne-cancel-edit" class="hidden btn-outline h-9 px-4 rounded text-xs font-semibold">Cancel edit</button>
                 <button type="submit" class="btn-primary h-9 px-4 rounded text-xs font-semibold inline-flex items-center gap-1.5">
                   <i data-lucide="plus" class="w-3.5 h-3.5"></i> Add Experience
                 </button>
@@ -1472,9 +1478,11 @@
                 <input id="ned-title" type="text" required placeholder="Degree / Award / Cert" class="h-9 px-3 rounded bg-card border border-theme text-xs text-main outline-none focus:border-[var(--accent)]" />
                 <input id="ned-org" type="text" required placeholder="Institution" class="h-9 px-3 rounded bg-card border border-theme text-xs text-main outline-none focus:border-[var(--accent)]" />
                 <input id="ned-badge" type="text" placeholder="Badge (e.g. 2026)" class="h-9 px-3 rounded bg-card border border-theme text-xs text-main outline-none focus:border-[var(--accent)]" />
+                <input id="ned-icon" type="text" placeholder="Lucide icon name (e.g. award)" class="h-9 px-3 rounded bg-card border border-theme text-xs text-main outline-none focus:border-[var(--accent)]" />
                 <textarea id="ned-desc" rows="2" required placeholder="Details or highlights" class="sm:col-span-3 p-2.5 rounded bg-card border border-theme text-xs text-main outline-none focus:border-[var(--accent)]"></textarea>
               </div>
-              <div class="flex justify-end">
+              <div class="flex justify-end gap-2">
+                <button type="button" id="ned-cancel-edit" class="hidden btn-outline h-9 px-4 rounded text-xs font-semibold">Cancel edit</button>
                 <button type="submit" class="btn-primary h-9 px-4 rounded text-xs font-semibold inline-flex items-center gap-1.5">
                   <i data-lucide="plus" class="w-3.5 h-3.5"></i> Add Item
                 </button>
@@ -1484,6 +1492,22 @@
 
           <!-- SECURITY & BACKUP TAB -->
           <div id="admin-panel-sync" class="hidden space-y-5">
+            <div class="p-4 rounded-xl bg-alt border border-theme space-y-3">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <div class="text-sm font-semibold text-main">Google Drive Shared Storage</div>
+                  <p class="text-xs text-muted mt-1">Publish once to make this portfolio’s content and branding available on every device. Configure the Apps Script deployment URL in the site before using shared storage.</p>
+                </div>
+                <span id="admin-drive-status" class="text-[11px] text-soft text-right">Not connected</span>
+              </div>
+              <div class="flex flex-col sm:flex-row gap-2">
+                <input id="admin-drive-token" type="password" autocomplete="off" placeholder="Owner write token from Apps Script setup" class="flex-1 h-9 px-3 rounded bg-card border border-theme text-xs text-main outline-none focus:border-[var(--accent)]" />
+                <button type="button" id="admin-drive-token-save" class="btn-outline h-9 px-3 rounded text-xs font-semibold">Unlock shared saving</button>
+                <button type="button" id="admin-drive-publish" class="btn-primary h-9 px-3 rounded text-xs font-semibold">Publish this device’s data</button>
+              </div>
+              <p class="text-[11px] text-soft">The write token is kept only for this browser tab. Other visitors can read the public portfolio but cannot overwrite it.</p>
+            </div>
+
             <div class="flex items-center justify-between p-4 rounded-xl bg-alt border border-theme">
               <div>
                 <div class="text-sm font-semibold text-main">Include Auto-Synced GitHub Repos in “All Projects”</div>
@@ -1532,6 +1556,8 @@
 
       const STORAGE_KEY = 'jt_portfolio_lux_v3';
       const AUTH_KEY = 'jt_owner_auth_hash_v1';
+      const DRIVE_WRITE_TOKEN_KEY = 'jt_portfolio_drive_write_token';
+      const DRIVE_STORAGE_URL = 'https://script.google.com/macros/s/AKfycbzzp3SUxt_DfF4cy0xdfnJMcJAxTyoWD8cSvJHvzcqhW7rr2bP7KP-pEcAMCFUvQpMb/exec';
       const DEFAULT_OWNER_EMAIL = 'jeremysamthuita@gmail.com';
       // SHA-256 hash only — plaintext credentials are never embedded in the UI
       const DEFAULT_PASS_HASH = 'bffc44c197233d7071c3f132c143c8cdc34b05fa50f09d8a5d1f3997b7b50eed';
@@ -1557,9 +1583,9 @@
           shortName: 'Jeremiah Thuita',
           location: 'Nairobi, KE',
           email: 'jeremysamthuita@gmail.com',
-          phone: '',
+          phone: '+254758294694',
           github: 'Jeremysamthuita',
-          linkedin: 'https://linkedin.com/in/eng-jeremiah-thuita-1318b2254',
+          linkedin: 'https://www.linkedin.com/in/jeremiah-t-1318b2254',
           companyUrl: 'https://jeremysam-portifolio.lovable.app/',
           lovable: 'https://jeremysam-portifolio.lovable.app/',
           gsites: 'https://sites.google.com/view/jeremiah-thuita',
@@ -1656,22 +1682,28 @@
       let activeProjectFilter = 'all';
       let activeLangFilter = 'all';
       let adminUnlocked = false;
+      let sharedSaveTimer = null;
+      let sharedWriteQueue = Promise.resolve();
+      let dataChangeVersion = 0;
 
       // ---------- Storage ----------
+      function mergeWithDefaultData(parsed) {
+        return {
+          ...JSON.parse(JSON.stringify(DEFAULT_DATA)),
+          ...(parsed || {}),
+          branding: { ...DEFAULT_DATA.branding, ...((parsed && parsed.branding) || {}) },
+          profile: { ...DEFAULT_DATA.profile, ...((parsed && parsed.profile) || {}) },
+          projects: parsed && Array.isArray(parsed.projects) ? parsed.projects : JSON.parse(JSON.stringify(DEFAULT_DATA.projects)),
+          experience: parsed && Array.isArray(parsed.experience) ? parsed.experience : JSON.parse(JSON.stringify(DEFAULT_DATA.experience)),
+          education: parsed && Array.isArray(parsed.education) ? parsed.education : JSON.parse(JSON.stringify(DEFAULT_DATA.education))
+        };
+      }
+
       function loadData() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
           if (!raw) return JSON.parse(JSON.stringify(DEFAULT_DATA));
-          const parsed = JSON.parse(raw);
-          return {
-            ...JSON.parse(JSON.stringify(DEFAULT_DATA)),
-            ...parsed,
-            branding: { ...DEFAULT_DATA.branding, ...(parsed.branding || {}) },
-            profile: { ...DEFAULT_DATA.profile, ...(parsed.profile || {}) },
-            projects: Array.isArray(parsed.projects) ? parsed.projects : JSON.parse(JSON.stringify(DEFAULT_DATA.projects)),
-            experience: Array.isArray(parsed.experience) ? parsed.experience : JSON.parse(JSON.stringify(DEFAULT_DATA.experience)),
-            education: Array.isArray(parsed.education) ? parsed.education : JSON.parse(JSON.stringify(DEFAULT_DATA.education))
-          };
+          return mergeWithDefaultData(JSON.parse(raw));
         } catch (e) {
           return JSON.parse(JSON.stringify(DEFAULT_DATA));
         }
@@ -1680,6 +1712,135 @@
       function saveData() {
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appData)); }
         catch (e) { showToast('Storage limit reached — export a JSON backup', 'alert-circle'); }
+        dataChangeVersion++;
+        scheduleSharedSave();
+      }
+
+      function getDriveWriteToken() {
+        try { return sessionStorage.getItem(DRIVE_WRITE_TOKEN_KEY) || ''; }
+        catch (e) { return ''; }
+      }
+
+      function updateDriveStatus(message) {
+        const status = document.getElementById('admin-drive-status');
+        if (status) status.textContent = message;
+      }
+
+      function readSharedData() {
+        return new Promise((resolve, reject) => {
+          const callbackName = `jtPortfolioRead_${Date.now()}_${Math.random().toString(36).slice(2)}`;
+          const endpoint = new URL(DRIVE_STORAGE_URL);
+          endpoint.searchParams.set('callback', callbackName);
+          endpoint.searchParams.set('_', String(Date.now()));
+          const script = document.createElement('script');
+          const timeout = setTimeout(() => finish(new Error('Timed out loading shared portfolio data.')), 20000);
+          function finish(error, result) {
+            clearTimeout(timeout);
+            script.remove();
+            delete window[callbackName];
+            if (error) reject(error);
+            else resolve(result);
+          }
+          window[callbackName] = (result) => finish(null, result);
+          script.onerror = () => finish(new Error('Could not reach the Google Drive storage endpoint.'));
+          script.src = endpoint.href;
+          document.head.appendChild(script);
+        });
+      }
+
+      function writeSharedData(data) {
+        const token = getDriveWriteToken();
+        if (!DRIVE_STORAGE_URL) return Promise.reject(new Error('The Google Apps Script deployment URL has not been configured in index.html.'));
+        if (!token) return Promise.reject(new Error('Unlock shared saving with the Apps Script owner token first.'));
+
+        return new Promise((resolve, reject) => {
+          const requestId = crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+          const frameName = `portfolio-drive-${requestId.replace(/[^a-zA-Z0-9_-]/g, '')}`;
+          const frame = document.createElement('iframe');
+          const form = document.createElement('form');
+          let timeout;
+          frame.name = frameName;
+          frame.title = 'Portfolio data save response';
+          frame.hidden = true;
+          form.method = 'POST';
+          form.action = DRIVE_STORAGE_URL;
+          form.target = frameName;
+          form.hidden = true;
+          [
+            ['requestId', requestId],
+            ['token', token],
+            ['payload', JSON.stringify(data)]
+          ].forEach(([name, value]) => {
+            const input = document.createElement('input');
+            input.type = 'hidden';
+            input.name = name;
+            input.value = value;
+            form.appendChild(input);
+          });
+
+          function finish(error, response) {
+            clearTimeout(timeout);
+            window.removeEventListener('message', onMessage);
+            form.remove();
+            frame.remove();
+            if (error) reject(error);
+            else if (response && response.ok) resolve();
+            else reject(new Error((response && response.error) || 'Google Drive did not confirm the save.'));
+          }
+          function onMessage(event) {
+            const message = event.data;
+            if (event.source !== frame.contentWindow || !message || message.type !== 'portfolio-drive-save' || message.requestId !== requestId) return;
+            finish(null, message);
+          }
+
+          window.addEventListener('message', onMessage);
+          timeout = setTimeout(() => finish(new Error('Timed out saving shared portfolio data.')), 20000);
+          document.body.append(frame, form);
+          form.submit();
+        });
+      }
+
+      function scheduleSharedSave() {
+        if (!DRIVE_STORAGE_URL || !getDriveWriteToken()) return;
+        clearTimeout(sharedSaveTimer);
+        sharedSaveTimer = setTimeout(() => {
+          const snapshot = JSON.parse(JSON.stringify(appData));
+          sharedWriteQueue = sharedWriteQueue.catch(() => {}).then(() => writeSharedData(snapshot)).then(() => {
+            updateDriveStatus('Connected · changes saved to Drive');
+          }).catch((error) => {
+            console.error('Shared portfolio save failed:', error);
+            updateDriveStatus('Save failed · local copy retained');
+            showToast(`Local change saved, but Drive sync failed: ${error.message}`, 'alert-circle');
+          });
+        }, 600);
+      }
+
+      async function loadSharedData() {
+        if (!DRIVE_STORAGE_URL) {
+          updateDriveStatus('Not connected · local browser storage only');
+          return;
+        }
+        const versionAtRequest = dataChangeVersion;
+        try {
+          const response = await readSharedData();
+          if (!response || !response.ok) throw new Error((response && response.error) || 'Google Drive returned an invalid response.');
+          if (versionAtRequest !== dataChangeVersion) return;
+          if (response.hasData) {
+            appData = mergeWithDefaultData(response.data);
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appData)); }
+            catch (error) { console.error('Could not cache shared portfolio data locally:', error); }
+            applyTheme(appData.defaultTheme || 'luxury', false, false);
+            applyBranding();
+            renderProfile();
+            renderProjects('all');
+            renderTimelines();
+            fetchGitHubLive(appData.profile.github);
+          }
+          updateDriveStatus(response.hasData ? 'Connected · shared data active' : 'Connected · publish this device’s data to initialize');
+        } catch (error) {
+          console.error('Shared portfolio load failed:', error);
+          updateDriveStatus('Connection failed · showing local/default data');
+        }
       }
 
       async function sha256Hex(str) {
@@ -1882,6 +2043,16 @@
         return { featured, ghSynced };
       }
 
+      function getProjectPreviewUrl(liveUrl) {
+        try {
+          const url = new URL(liveUrl);
+          if (url.protocol !== 'http:' && url.protocol !== 'https:') return '';
+          return `https://image.thum.io/get/width/1200/crop/675/noanimate/${url.href}`;
+        } catch (e) {
+          return '';
+        }
+      }
+
       function renderProjects(filter = activeProjectFilter) {
         activeProjectFilter = filter;
         const grid = document.getElementById('projects-grid');
@@ -1893,9 +2064,7 @@
           return;
         }
         grid.innerHTML = list.map((p) => {
-          const liveShotUrl = p.liveUrl && /^https?:\/\//.test(p.liveUrl)
-            ? `https://image.thum.io/get/width/1200/crop/675/noanimate/${encodeURIComponent(p.liveUrl)}`
-            : '';
+          const liveShotUrl = getProjectPreviewUrl(p.liveUrl);
           const primaryThumb = liveShotUrl || p.thumb;
           const fallbackThumb = p.thumb || '';
           const thumbBlock = primaryThumb
@@ -1949,7 +2118,7 @@
         const p = [...featured, ...ghSynced].find((item) => item.id === id);
         if (!p) return;
         const thumbWrap = document.getElementById('pm-thumb-wrap');
-        const mShot = p.liveUrl && /^https?:\/\//.test(p.liveUrl) ? `https://image.thum.io/get/width/1200/crop/675/noanimate/${encodeURIComponent(p.liveUrl)}` : '';
+        const mShot = getProjectPreviewUrl(p.liveUrl);
         const pmImg = document.getElementById('pm-thumb');
         if (mShot || p.thumb) {
           pmImg.onerror = () => { if (p.thumb && pmImg.src !== p.thumb) pmImg.src = p.thumb; };
@@ -2215,7 +2384,18 @@
         document.getElementById('admin-lock-view').classList.add('hidden');
         document.getElementById('admin-body-view').classList.remove('hidden');
         document.getElementById('admin-lock-btn').classList.remove('hidden');
+        updateDriveStatus(!DRIVE_STORAGE_URL
+          ? 'Not connected · local browser storage only'
+          : (getDriveWriteToken() ? 'Owner saving unlocked for this tab' : 'Connected · owner token required'));
         populateAdminForms(); switchAdminTab(tab);
+      }
+      function resetAdminEditor(formId, heading, submitLabel, cancelId) {
+        const form = document.getElementById(formId);
+        form.reset();
+        delete form.dataset.editId;
+        form.querySelector('div.font-display').textContent = heading;
+        form.querySelector('button[type="submit"]').textContent = submitLabel;
+        document.getElementById(cancelId).classList.add('hidden');
       }
       function populateAdminForms() {
         const b = appData.branding, p = appData.profile;
@@ -2250,10 +2430,39 @@
                 <div class="text-[11px] font-mono-tech text-soft truncate">${escapeHtml(pr.categoryLabel)}</div>
               </div>
             </div>
-            <button type="button" data-del-proj="${idx}" class="btn-outline h-8 px-2.5 rounded text-xs font-medium shrink-0" style="color: var(--danger);">Delete</button>
+            <div class="flex gap-2 shrink-0">
+              <button type="button" data-edit-proj="${escapeHtml(pr.id)}" class="btn-outline h-8 px-2.5 rounded text-xs font-medium">Edit</button>
+              <button type="button" data-del-proj="${idx}" class="btn-outline h-8 px-2.5 rounded text-xs font-medium" style="color: var(--danger);">Delete</button>
+            </div>
           </div>`).join('');
+        pList.querySelectorAll('[data-edit-proj]').forEach((btn) => btn.addEventListener('click', () => {
+          const project = appData.projects.find((pr) => pr.id === btn.dataset.editProj);
+          if (!project) return;
+          const form = document.getElementById('admin-add-project-form');
+          form.dataset.editId = project.id;
+          document.getElementById('npj-title').value = project.title || '';
+          document.getElementById('npj-cat').value = project.category || 'web';
+          document.getElementById('npj-label').value = project.categoryLabel || '';
+          document.getElementById('npj-tagline').value = project.tagline || '';
+          document.getElementById('npj-live').value = project.liveUrl || '';
+          document.getElementById('npj-repo').value = project.repoUrl || '';
+          document.getElementById('npj-live-label').value = project.liveLabel || '';
+          document.getElementById('npj-stack').value = (project.stack || []).join(', ');
+          document.getElementById('npj-thumb').value = project.thumb || '';
+          document.getElementById('npj-summary').value = project.summary || '';
+          document.getElementById('npj-architecture').value = project.architecture || '';
+          document.getElementById('npj-highlights').value = (project.highlights || []).join('\n');
+          form.querySelector('div.font-display').textContent = `Edit Project: ${project.title}`;
+          form.querySelector('button[type="submit"]').innerHTML = 'Save Project';
+          document.getElementById('npj-cancel-edit').classList.remove('hidden');
+          form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }));
         pList.querySelectorAll('[data-del-proj]').forEach((btn) => btn.addEventListener('click', () => {
-          appData.projects.splice(Number(btn.dataset.delProj), 1); saveData(); renderProjects(); populateAdminForms(); showToast('Project removed');
+          const removed = appData.projects.splice(Number(btn.dataset.delProj), 1)[0];
+          if (removed && document.getElementById('admin-add-project-form').dataset.editId === removed.id) {
+            resetAdminEditor('admin-add-project-form', 'Add New Featured Project', 'Add Project', 'npj-cancel-edit');
+          }
+          saveData(); renderProjects(); populateAdminForms(); showToast('Project removed');
         }));
 
         const eList = document.getElementById('admin-exp-list');
@@ -2263,10 +2472,31 @@
               <div class="text-sm font-semibold text-main truncate">${escapeHtml(ex.role)} <span class="text-accent font-normal">· ${escapeHtml(ex.org)}</span></div>
               <div class="text-[11px] font-mono-tech text-soft">${escapeHtml(ex.date)}</div>
             </div>
-            <button type="button" data-del-exp="${idx}" class="btn-outline h-8 px-2.5 rounded text-xs font-medium shrink-0" style="color: var(--danger);">Delete</button>
+            <div class="flex gap-2 shrink-0">
+              <button type="button" data-edit-exp="${escapeHtml(ex.id)}" class="btn-outline h-8 px-2.5 rounded text-xs font-medium">Edit</button>
+              <button type="button" data-del-exp="${idx}" class="btn-outline h-8 px-2.5 rounded text-xs font-medium" style="color: var(--danger);">Delete</button>
+            </div>
           </div>`).join('');
+        eList.querySelectorAll('[data-edit-exp]').forEach((btn) => btn.addEventListener('click', () => {
+          const experience = appData.experience.find((ex) => ex.id === btn.dataset.editExp);
+          if (!experience) return;
+          const form = document.getElementById('admin-add-exp-form');
+          form.dataset.editId = experience.id;
+          document.getElementById('ne-role').value = experience.role || '';
+          document.getElementById('ne-org').value = experience.org || '';
+          document.getElementById('ne-date').value = experience.date || '';
+          document.getElementById('ne-desc').value = experience.desc || '';
+          form.querySelector('div.font-display').textContent = `Edit Experience: ${experience.role}`;
+          form.querySelector('button[type="submit"]').innerHTML = 'Save Experience';
+          document.getElementById('ne-cancel-edit').classList.remove('hidden');
+          form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }));
         eList.querySelectorAll('[data-del-exp]').forEach((btn) => btn.addEventListener('click', () => {
-          appData.experience.splice(Number(btn.dataset.delExp), 1); saveData(); renderTimelines(); populateAdminForms(); showToast('Experience removed');
+          const removed = appData.experience.splice(Number(btn.dataset.delExp), 1)[0];
+          if (removed && document.getElementById('admin-add-exp-form').dataset.editId === removed.id) {
+            resetAdminEditor('admin-add-exp-form', 'Add Experience / Role', 'Add Experience', 'ne-cancel-edit');
+          }
+          saveData(); renderTimelines(); populateAdminForms(); showToast('Experience removed');
         }));
 
         const edList = document.getElementById('admin-edu-list');
@@ -2276,10 +2506,32 @@
               <div class="text-sm font-semibold text-main truncate">${escapeHtml(ed.title)} <span class="text-accent font-normal">· ${escapeHtml(ed.org)}</span></div>
               <div class="text-[11px] font-mono-tech text-soft">${escapeHtml(ed.badge)}</div>
             </div>
-            <button type="button" data-del-edu="${idx}" class="btn-outline h-8 px-2.5 rounded text-xs font-medium shrink-0" style="color: var(--danger);">Delete</button>
+            <div class="flex gap-2 shrink-0">
+              <button type="button" data-edit-edu="${escapeHtml(ed.id)}" class="btn-outline h-8 px-2.5 rounded text-xs font-medium">Edit</button>
+              <button type="button" data-del-edu="${idx}" class="btn-outline h-8 px-2.5 rounded text-xs font-medium" style="color: var(--danger);">Delete</button>
+            </div>
           </div>`).join('');
+        edList.querySelectorAll('[data-edit-edu]').forEach((btn) => btn.addEventListener('click', () => {
+          const education = appData.education.find((ed) => ed.id === btn.dataset.editEdu);
+          if (!education) return;
+          const form = document.getElementById('admin-add-edu-form');
+          form.dataset.editId = education.id;
+          document.getElementById('ned-title').value = education.title || '';
+          document.getElementById('ned-org').value = education.org || '';
+          document.getElementById('ned-badge').value = education.badge || '';
+          document.getElementById('ned-icon').value = education.icon || 'award';
+          document.getElementById('ned-desc').value = education.desc || '';
+          form.querySelector('div.font-display').textContent = `Edit Item: ${education.title}`;
+          form.querySelector('button[type="submit"]').innerHTML = 'Save Item';
+          document.getElementById('ned-cancel-edit').classList.remove('hidden');
+          form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }));
         edList.querySelectorAll('[data-del-edu]').forEach((btn) => btn.addEventListener('click', () => {
-          appData.education.splice(Number(btn.dataset.delEdu), 1); saveData(); renderTimelines(); populateAdminForms(); showToast('Education item removed');
+          const removed = appData.education.splice(Number(btn.dataset.delEdu), 1)[0];
+          if (removed && document.getElementById('admin-add-edu-form').dataset.editId === removed.id) {
+            resetAdminEditor('admin-add-edu-form', 'Add Education, Certification or Achievement', 'Add Item', 'ned-cancel-edit');
+          }
+          saveData(); renderTimelines(); populateAdminForms(); showToast('Education item removed');
         }));
       }
 
@@ -2612,30 +2864,62 @@
         // Projects, Exp, Edu CRUD
         document.getElementById('admin-add-project-form').addEventListener('submit', (e) => {
           e.preventDefault();
+          const form = e.currentTarget;
           const cat = document.getElementById('npj-cat').value;
           const liveUrl = document.getElementById('npj-live').value.trim();
-          appData.projects.unshift({
-            id: `proj-${Date.now()}`, title: document.getElementById('npj-title').value.trim(), category: cat,
-            categoryLabel: { web: 'Web App', mapping: 'UI/UX & Mapping', utility: 'Safety & Utility' }[cat] || 'Project',
+          const tagline = document.getElementById('npj-tagline').value.trim();
+          const project = {
+            id: form.dataset.editId || `proj-${Date.now()}`, title: document.getElementById('npj-title').value.trim(), category: cat,
+            categoryLabel: document.getElementById('npj-label').value.trim() || { web: 'Web App', mapping: 'UI/UX & Mapping', utility: 'Safety & Utility' }[cat] || 'Project',
             tagline: document.getElementById('npj-tagline').value.trim(),
-            summary: document.getElementById('npj-summary').value.trim() || document.getElementById('npj-tagline').value.trim(),
-            architecture: 'Custom build added via Owner Portal.', highlights: ['Published via Owner Portal'],
+            summary: document.getElementById('npj-summary').value.trim() || (form.dataset.editId ? '' : tagline),
+            architecture: document.getElementById('npj-architecture').value.trim() || (form.dataset.editId ? '' : 'Custom build added via Owner Portal.'),
+            highlights: document.getElementById('npj-highlights').value.split('\n').map((s) => s.trim()).filter(Boolean),
             stack: document.getElementById('npj-stack').value.split(',').map((s) => s.trim()).filter(Boolean),
-            liveUrl, liveLabel: liveUrl ? liveUrl.replace(/^https?:\/\//, '').split('/')[0] : '',
+            liveUrl, liveLabel: document.getElementById('npj-live-label').value.trim() || (liveUrl ? liveUrl.replace(/^https?:\/\//, '').split('/')[0] : ''),
             repoUrl: document.getElementById('npj-repo').value.trim(), thumb: document.getElementById('npj-thumb').value.trim()
-          });
-          e.target.reset(); saveData(); renderProjects(); populateAdminForms(); showToast('Project added');
+          };
+          const editIndex = appData.projects.findIndex((projectEntry) => projectEntry.id === form.dataset.editId);
+          if (form.dataset.editId && editIndex < 0) {
+            showToast('Project could not be found. Please reopen it and try again.', 'alert-circle');
+            return;
+          }
+          if (editIndex >= 0) appData.projects.splice(editIndex, 1, project);
+          else appData.projects.unshift(project);
+          resetAdminEditor('admin-add-project-form', 'Add New Featured Project', 'Add Project', 'npj-cancel-edit');
+          saveData(); renderProjects(); populateAdminForms(); showToast(editIndex >= 0 ? 'Project updated' : 'Project added');
         });
         document.getElementById('admin-add-exp-form').addEventListener('submit', (e) => {
           e.preventDefault();
-          appData.experience.unshift({ id: `exp-${Date.now()}`, role: document.getElementById('ne-role').value.trim(), org: document.getElementById('ne-org').value.trim(), date: document.getElementById('ne-date').value.trim(), desc: document.getElementById('ne-desc').value.trim() });
-          e.target.reset(); saveData(); renderTimelines(); populateAdminForms(); showToast('Experience added');
+          const form = e.currentTarget;
+          const entry = { id: form.dataset.editId || `exp-${Date.now()}`, role: document.getElementById('ne-role').value.trim(), org: document.getElementById('ne-org').value.trim(), date: document.getElementById('ne-date').value.trim(), desc: document.getElementById('ne-desc').value.trim() };
+          const editIndex = appData.experience.findIndex((item) => item.id === form.dataset.editId);
+          if (form.dataset.editId && editIndex < 0) {
+            showToast('Experience could not be found. Please reopen it and try again.', 'alert-circle');
+            return;
+          }
+          if (editIndex >= 0) appData.experience.splice(editIndex, 1, entry);
+          else appData.experience.unshift(entry);
+          resetAdminEditor('admin-add-exp-form', 'Add Experience / Role', 'Add Experience', 'ne-cancel-edit');
+          saveData(); renderTimelines(); populateAdminForms(); showToast(editIndex >= 0 ? 'Experience updated' : 'Experience added');
         });
         document.getElementById('admin-add-edu-form').addEventListener('submit', (e) => {
           e.preventDefault();
-          appData.education.unshift({ id: `edu-${Date.now()}`, title: document.getElementById('ned-title').value.trim(), org: document.getElementById('ned-org').value.trim(), badge: document.getElementById('ned-badge').value.trim() || 'Achievement', icon: 'award', desc: document.getElementById('ned-desc').value.trim() });
-          e.target.reset(); saveData(); renderTimelines(); populateAdminForms(); showToast('Item added');
+          const form = e.currentTarget;
+          const entry = { id: form.dataset.editId || `edu-${Date.now()}`, title: document.getElementById('ned-title').value.trim(), org: document.getElementById('ned-org').value.trim(), badge: document.getElementById('ned-badge').value.trim() || 'Achievement', icon: document.getElementById('ned-icon').value.trim() || 'award', desc: document.getElementById('ned-desc').value.trim() };
+          const editIndex = appData.education.findIndex((item) => item.id === form.dataset.editId);
+          if (form.dataset.editId && editIndex < 0) {
+            showToast('Education item could not be found. Please reopen it and try again.', 'alert-circle');
+            return;
+          }
+          if (editIndex >= 0) appData.education.splice(editIndex, 1, entry);
+          else appData.education.unshift(entry);
+          resetAdminEditor('admin-add-edu-form', 'Add Education, Certification or Achievement', 'Add Item', 'ned-cancel-edit');
+          saveData(); renderTimelines(); populateAdminForms(); showToast(editIndex >= 0 ? 'Item updated' : 'Item added');
         });
+        document.getElementById('npj-cancel-edit').addEventListener('click', () => resetAdminEditor('admin-add-project-form', 'Add New Featured Project', 'Add Project', 'npj-cancel-edit'));
+        document.getElementById('ne-cancel-edit').addEventListener('click', () => resetAdminEditor('admin-add-exp-form', 'Add Experience / Role', 'Add Experience', 'ne-cancel-edit'));
+        document.getElementById('ned-cancel-edit').addEventListener('click', () => resetAdminEditor('admin-add-edu-form', 'Add Education, Certification or Achievement', 'Add Item', 'ned-cancel-edit'));
 
         // Backup & Security
         document.getElementById('toggle-gh-in-all').addEventListener('change', (e) => { appData.includeGithubInAll = e.target.checked; saveData(); renderProjects(activeProjectFilter); });
@@ -2651,6 +2935,34 @@
               if (parsed && parsed.profile) { appData = parsed; saveData(); applyBranding(); renderProfile(); renderProjects(); renderTimelines(); populateAdminForms(); showToast('Imported backup'); }
             } catch (err) { showToast('Invalid JSON file', 'alert-circle'); }
           }; r.readAsText(f);
+        });
+        document.getElementById('admin-drive-token-save').addEventListener('click', () => {
+          const tokenInput = document.getElementById('admin-drive-token');
+          const token = tokenInput.value.trim();
+          if (token.length < 32) { showToast('Enter the owner write token generated by Apps Script', 'alert-circle'); return; }
+          try {
+            sessionStorage.setItem(DRIVE_WRITE_TOKEN_KEY, token);
+            tokenInput.value = '';
+            updateDriveStatus(DRIVE_STORAGE_URL ? 'Owner saving unlocked for this tab' : 'Token ready · add the deployment URL to the site');
+            showToast('Shared saving unlocked for this browser tab');
+          } catch (error) {
+            showToast('Could not keep the owner token in this tab', 'alert-circle');
+          }
+        });
+        document.getElementById('admin-drive-publish').addEventListener('click', async (e) => {
+          const button = e.currentTarget;
+          button.disabled = true;
+          try {
+            await writeSharedData(appData);
+            updateDriveStatus('Connected · current data published to Drive');
+            showToast('Portfolio published to Google Drive');
+          } catch (error) {
+            console.error('Could not publish portfolio data:', error);
+            updateDriveStatus('Publish failed · local copy retained');
+            showToast(error.message, 'alert-circle');
+          } finally {
+            button.disabled = false;
+          }
         });
         document.getElementById('admin-save-pass-btn').addEventListener('click', async () => {
           const np = document.getElementById('admin-new-pass').value;
@@ -2681,6 +2993,7 @@
 
         checkHiddenRoute();
         fetchGitHubLive(appData.profile.github);
+        loadSharedData();
       }
 
       if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initApp);
