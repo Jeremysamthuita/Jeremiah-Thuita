@@ -5,7 +5,7 @@ Personal portfolio website for **Jeremiah Thuita Ndumbi** (*Jerry Sam*), Full-St
 ## Live Links & Profiles
 
 - **GitHub Repository:** [github.com/Jeremysamthuita/Jeremiah-Thuita](https://github.com/Jeremysamthuita/Jeremiah-Thuita)
-- **Portfolio / Company Web App:** [jeremysam-portifolio.lovable.app](https://jeremysam-portifolio.lovable.app/)
+- **Portfolio / Company Web App:** [jtechltd.netlify.app](https://jtechltd.netlify.app/)
 - **Google Sites:** [sites.google.com/view/jeremiah-thuita](https://sites.google.com/view/jeremiah-thuita)
 - **LinkedIn:** [linkedin.com/in/eng-jeremiah-thuita-1318b2254](https://linkedin.com/in/eng-jeremiah-thuita-1318b2254)
 - **GitHub:** [@Jeremysamthuita](https://github.com/Jeremysamthuita)
